@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 22
       - run: cargo build --release --locked
-      - run: npx --yes @tauri-apps/cli@2 build
+      - run: npm ci && npm run tauri build
         working-directory: app
       - shell: bash
         run: |
@@ -55,9 +55,10 @@ jobs:
         working-directory: app
         run: |
           export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
-          npx --yes @tauri-apps/cli@2 android init --ci
-          npx --yes @tauri-apps/cli@2 icon app-icon.png
-          npx --yes @tauri-apps/cli@2 android build --apk --target aarch64 armv7 x86_64
+          npm ci
+          npm run tauri -- android init --ci
+          npm run tauri -- icon app-icon.png
+          npm run tauri -- android build --apk --target aarch64 armv7 x86_64
       - name: Sign
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
