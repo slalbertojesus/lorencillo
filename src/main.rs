@@ -3,7 +3,7 @@ use std::io::IsTerminal;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use lorencillo::archive::{album_name, safe_name, Archive, Release, Result, Track};
+use lorencillo::archive::{album_name, release_dir, Archive, Release, Result, Track};
 use lorencillo::matcher::{Format, Wanted};
 
 const USAGE: &str = "usage:
@@ -135,9 +135,7 @@ fn show(t: &Track) {
 }
 
 fn save(archive: &Archive, release: &Release, track: &Track, out: &std::path::Path) -> Result<()> {
-    let dir = out
-        .join(safe_name(&release.artist))
-        .join(safe_name(&album_name(&release.title, &release.artist)));
+    let dir = release_dir(out, release);
     let path = archive.download(track, &dir)?;
     println!("  {}", paint(DIM, &format!("saved {}", path.display())));
     Ok(())

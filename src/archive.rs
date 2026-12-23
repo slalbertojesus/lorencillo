@@ -6,6 +6,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::matcher::{self, Format, Wanted};
@@ -18,14 +19,14 @@ const LICENSED: &str = "(collection:netlabels OR collection:etree)";
 /// Most releases a song search will open before giving up.
 const MAX_ITEMS_PER_SONG: usize = 25;
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Release {
     pub id: String,
     pub title: String,
     pub artist: String,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Track {
     pub item: String,
     pub file: String,
@@ -189,6 +190,12 @@ impl Archive {
         fs::rename(&part, &path)?;
         Ok(path)
     }
+}
+
+/// Where a release belongs under the download folder: `root/Artist/Album`.
+pub fn release_dir(root: &Path, release: &Release) -> PathBuf {
+    root.join(safe_name(&release.artist))
+        .join(safe_name(&album_name(&release.title, &release.artist)))
 }
 
 /// Archive fields are sometimes a string and sometimes a list of strings.

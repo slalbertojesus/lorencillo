@@ -1,5 +1,7 @@
 //! Decides whether a file is the song we asked for, and whether it is good enough.
 
+use serde::{Deserialize, Serialize};
+
 /// Lowest MP3 bitrate accepted. Slightly under 320 to allow for rounding.
 pub const MIN_MP3_KBPS: u32 = 315;
 const MIN_NAME_SCORE: f64 = 0.85;
@@ -14,7 +16,7 @@ const VERSION_WORDS: &[&str] = &[
     "remix",
 ];
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Format {
     Flac,
     Mp3 { kbps: u32 },

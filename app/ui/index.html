@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>lorencillo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>lorencillo</h1>
+    <nav>
+      <button type="button" data-mode="song" class="on">Song</button>
+      <button type="button" data-mode="album">Album</button>
+      <button type="button" data-mode="artist">Artist</button>
+    </nav>
+    <form id="search">
+      <input id="artist" placeholder="Artist" required autocomplete="off">
+      <input id="title" placeholder="Song title" required autocomplete="off">
+      <label id="live-label"><input type="checkbox" id="live"> Include live recordings</label>
+      <button type="submit">Search</button>
+    </form>
+  </header>
+  <main>
+    <p id="status">Search openly licensed and artist-permitted music.</p>
+    <div id="results"></div>
+  </main>
+  <footer hidden>
+    <span id="now"></span>
+    <audio id="player" controls></audio>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

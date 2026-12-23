@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "lorencillo",
+  "mainBinaryName": "lorencillo",
+  "version": "0.1.0",
+  "identifier": "io.github.slalbertojesus.lorencillo",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "title": "lorencillo", "width": 900, "height": 680, "minWidth": 360, "minHeight": 480 }],
+    "security": {
+      "csp": "default-src 'self'; media-src asset: http://asset.localhost; connect-src ipc: http://ipc.localhost",
+      "assetProtocol": { "enable": true, "scope": ["$AUDIO/lorencillo/**"] }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"]
+  }
+}

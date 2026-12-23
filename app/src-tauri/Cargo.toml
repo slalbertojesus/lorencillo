@@ -1,0 +1,21 @@
+[package]
+name = "lorencillo-app"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+# Kept apart from the root package so `cargo test` there needs no GUI libraries.
+[workspace]
+
+[lib]
+name = "lorencillo_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+lorencillo = { path = "../.." }
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2", features = ["protocol-asset"] }
