@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="240" viewBox="0 0 880 240" role="img" aria-label="lorencillo">
+  <rect width="880" height="240" rx="16" fill="#000"/>
+  <g fill="#fff">
+    <rect x="72" y="104" width="12" height="32" rx="6"/>
+    <rect x="96" y="80" width="12" height="80" rx="6"/>
+    <rect x="120" y="56" width="12" height="128" rx="6"/>
+    <rect x="144" y="92" width="12" height="56" rx="6"/>
+    <rect x="168" y="72" width="12" height="96" rx="6"/>
+    <rect x="192" y="108" width="12" height="24" rx="6"/>
+    <text x="248" y="134" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="72" font-weight="700">lorencillo</text>
+    <text x="252" y="174" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" opacity="0.65">open music, 320 kbps or better</text>
+  </g>
+</svg>
