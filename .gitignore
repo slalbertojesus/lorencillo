@@ -3,3 +3,7 @@
 /app/src-tauri/gen
 /music
 node_modules
+# Built installers stay on this machine.
+/dist
+*.exe
+*.apk

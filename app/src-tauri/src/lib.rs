@@ -103,3 +103,18 @@ pub fn run() {
         .run(tauri::generate_context!())
         .expect("failed to start lorencillo");
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn albums_are_named_without_the_label_or_artist() {
+        let release = Release {
+            id: "item".into(),
+            title: "[x01] Artist - Title".into(),
+            artist: "Artist".into(),
+        };
+        assert_eq!(named(release, Vec::new()).name, "Title");
+    }
+}

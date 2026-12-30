@@ -450,4 +450,42 @@ mod tests {
         assert_eq!(safe_name("../..\\x?.mp3"), "_.._x_.mp3");
         assert_eq!(safe_name(".."), "unknown");
     }
+
+    #[test]
+    fn releases_are_filed_by_artist_and_album() {
+        let release = Release {
+            id: "item".into(),
+            title: "[x01] Some/One - What?".into(),
+            artist: "Some/One".into(),
+        };
+        assert_eq!(
+            release_dir(Path::new("root"), &release),
+            Path::new("root").join("Some_One").join("What_")
+        );
+    }
+
+    #[test]
+    fn a_complete_file_is_not_downloaded_again() {
+        let dir = std::env::temp_dir().join(format!("lorencillo-test-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(dir.join("a.mp3"), b"1234").unwrap();
+        let track = Track {
+            item: "item".into(),
+            file: "disc/a.mp3".into(),
+            title: "A".into(),
+            artist: "A".into(),
+            duration_secs: None,
+            size: Some(4),
+            format: Format::Mp3 { kbps: 320 },
+        };
+        // The item does not exist, so this only succeeds without touching the network.
+        let path = Archive::new().download(&track, &dir).unwrap();
+        assert_eq!(path, dir.join("a.mp3"));
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn urls_are_percent_encoded() {
+        assert_eq!(encode("a b/c#d.mp3"), "a%20b/c%23d.mp3");
+    }
 }

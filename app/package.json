@@ -1,6 +1,12 @@
 {
   "name": "lorencillo-app",
   "private": true,
-  "scripts": { "tauri": "tauri" },
-  "devDependencies": { "@tauri-apps/cli": "^2" }
+  "scripts": {
+    "tauri": "tauri",
+    "test": "node --test test/ui.test.js"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "jsdom": "^26"
+  }
 }

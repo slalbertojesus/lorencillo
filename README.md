@@ -117,10 +117,14 @@ that will not be merged.
 
 ## Development
 
-```sh
-cargo test
-cargo clippy --all-targets
+On Windows, from PowerShell at the repository root:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\test.ps1    # all checks and tests
+powershell -ExecutionPolicy Bypass -File scripts\build.ps1   # tests, then the .exe files in dist\
 ```
+
+The individual checks are `cargo test`, `cargo clippy --all-targets`, and `npm test` in `app/`.
 
 | File | Job |
 |---|---|
