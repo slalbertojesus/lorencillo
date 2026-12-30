@@ -9,12 +9,23 @@
 </p>
 
 **lorencillo** finds openly licensed and artist-permitted music and downloads it in
-320 kbps MP3 or FLAC. Ask for an artist, an album, or a single song. It is written
-in Rust, and the goal is a full music player for Windows and Android.
+320 kbps MP3 or FLAC. Ask for an artist, an album, or a single song, then download
+and play it. It is written in Rust, with a black and white app for Windows and
+Android and a command line tool.
 
 > [!NOTE]
-> Today lorencillo is a command line downloader. It does not play music yet.
-> See the [roadmap](#roadmap).
+> lorencillo is early. The app plays the tracks you download from a search, but it
+> has no local library or playlists yet. See the [roadmap](#roadmap).
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/song.png" alt="Windows app: a downloaded song playing" width="880">
+</p>
+
+| Album | Artist | Android |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/album.png" alt="Windows app: tracks of an album" width="340"> | <img src="docs/screenshots/artist.png" alt="Windows app: releases by an artist" width="340"> | <img src="docs/screenshots/android.png" alt="Android app: start screen, in an emulator" width="160"> |
 
 ## Features
 
@@ -22,17 +33,32 @@ in Rust, and the goal is a full music player for Windows and Android.
 - **A real quality bar.** MP3 below about 320 kbps is skipped. 320 MP3 is preferred, FLAC is the fallback.
 - **Careful matching.** Typos and word order are forgiven. Wrong parts, remixes and covers are not.
 - **Tidy files.** Saved as `Artist/Album/track`. Finished files are not downloaded twice.
-- **Black and white output**, which honors `NO_COLOR`.
+- **Built-in player.** Downloaded tracks play in the app, one after another.
+- **Black and white** app and terminal output. The terminal honors `NO_COLOR`.
 
 ## Install
 
-You need [Rust](https://rustup.rs) 1.82 or newer.
+You build lorencillo from source. You need [Rust](https://rustup.rs) 1.82 or newer.
+
+Command line tool:
 
 ```sh
 cargo install --git https://github.com/slalbertojesus/lorencillo
 ```
 
-## Usage
+Windows app, which also needs [Node.js](https://nodejs.org) 22 and the
+[Tauri prerequisites](https://tauri.app/start/prerequisites/):
+
+```sh
+git clone https://github.com/slalbertojesus/lorencillo
+cd lorencillo/app
+npm ci
+npm run tauri build
+```
+
+The installer is written to `app/src-tauri/target/release/bundle/nsis/`.
+
+## Command line usage
 
 ```sh
 lorencillo artist "Ambient Anonymous"
@@ -80,11 +106,11 @@ The audio itself is not analyzed, so a low quality file re-encoded at 320 will p
 ## Roadmap
 
 - [x] Matcher and Internet Archive source
-- [ ] Local library, playback, queue and playlists
+- [ ] Local library and playlists
 - [ ] Type anything: MusicBrainz search that tells songs, albums and artists apart
-- [ ] Desktop app in black and white
+- [x] Windows and Android app in black and white, with playback
 - [ ] Streaming while downloading over BitTorrent
-- [ ] Android, and sync with a Subsonic or Navidrome server
+- [ ] Sync with a Subsonic or Navidrome server
 
 lorencillo does not search for or download pirated music, and pull requests adding
 that will not be merged.
@@ -101,6 +127,8 @@ cargo clippy --all-targets
 | `src/matcher.rs` | Is this the right song, and is it good enough? |
 | `src/archive.rs` | Internet Archive search, metadata and downloads |
 | `src/main.rs` | Command line interface |
+| `app/ui/` | The app's interface |
+| `app/src-tauri/` | The app's Rust side |
 
 ## The name
 
